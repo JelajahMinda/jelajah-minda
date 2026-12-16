@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>TikTok login – Jelajah Minda</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1f2937;line-height:1.6}code{display:block;word-break:break-all;background:#f3f4f6;padding:14px;border-radius:10px;font-size:15px}button{margin-top:12px;padding:12px 20px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-size:16px}.err{color:#b91c1c}</style></head><body>
+<h1>TikTok login</h1><div id="out">Reading…</div>
+<script>
+const p=new URLSearchParams(location.search),o=document.getElementById('out');
+if(p.get('code')){o.innerHTML='<p>Login berjaya. Copy kod ni dan masukkan di tempat yang Claude minta. Kod ni cepat tamat tempoh, jadi guna dalam beberapa minit.</p><code id="c"></code><button id="b">Copy</button>';
+document.getElementById('c').textContent=p.get('code');
+document.getElementById('b').onclick=()=>navigator.clipboard.writeText(p.get('code')).then(()=>{document.getElementById('b').textContent='Copied ✓'});}
+else if(p.get('error')){o.innerHTML='<p class="err"></p>';o.firstChild.textContent='Error: '+p.get('error')+' '+(p.get('error_description')||'');}
+else{o.textContent='No login code in this link. Start the login again.';}
+history.replaceState(null,'',location.pathname);
+</script></body></html>
