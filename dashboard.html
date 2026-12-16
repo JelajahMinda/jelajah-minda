@@ -55,6 +55,20 @@ td a:hover{text-decoration:underline}
 .two .card{margin-top:0}
 @media(max-width:760px){.two{grid-template-columns:1fr}.t{max-width:180px}}
 .insight li{margin-bottom:6px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.idea{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.idea .when{color:var(--text-secondary);font-size:13px}
+.idea h3{font-size:16px;margin:4px 0 6px}
+.idea .hook{font-size:15px;margin:0 0 8px}
+.idea .why{color:var(--text-secondary);font-size:13px;margin:0 0 8px}
+.idea .tag{display:inline-block;font-size:12px;border:1px solid #555;border-radius:6px;padding:0 6px;margin-left:6px;color:var(--text-secondary)}
+.idea details{font-size:14px;margin-top:6px}
+.idea summary{cursor:pointer;color:var(--series-1);min-height:32px}
+.idea ul{margin:6px 0;padding-left:18px}
+.idea .cap{background:#111;border-radius:8px;padding:8px 10px;margin-top:6px}
+.idea button{margin-top:6px;background:none;border:1px solid #555;color:var(--text-primary);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.basis{color:var(--text-secondary);font-size:13px;margin:0 0 12px;padding-left:18px}
+
 </style>
 </head>
 <body>
@@ -62,6 +76,13 @@ td a:hover{text-decoration:underline}
 <header><img id="av" alt="" onerror="this.onerror=null;this.src='icon.png'"><div><h1 id="name">Dashboard TikTok</h1><div class="sub" id="meta">Memuatkan data…</div></div></header>
 
 <div class="tiles" id="tiles"></div>
+
+<section class="card" id="cadangan">
+<h2>Cadangan video <span id="sgPeriod" class="sub"></span></h2>
+<p class="desc" id="sgMeta">Memuatkan cadangan…</p>
+<ul class="basis" id="sgBasis"></ul>
+<div class="ideas" id="ideas"></div>
+</section>
 
 <section class="card">
 <h2>Setiap video ikut masa</h2>
@@ -109,6 +130,19 @@ const title=v=>(v.title||v.video_description||'(tiada tajuk)').replace(/#\S+/g,'
 const tip=document.getElementById('tip');
 function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-300),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-10);tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){tip.style.opacity=0}
+
+
+fetch('data/suggestions.json',{cache:'no-store'}).then(r=>r.json()).then(S=>{
+  document.getElementById('sgPeriod').textContent='· '+S.period;
+  document.getElementById('sgMeta').textContent='Dikemas kini '+S.updated_at+'. Berdasarkan data akaun kau:';
+  document.getElementById('sgBasis').innerHTML=S.basis.map(b=>'<li>'+esc(b)+'</li>').join('');
+  const el=document.getElementById('ideas');
+  el.innerHTML=S.videos.map((v,i)=>`<div class="idea"><div class="when">${esc(v.day)} · ${esc(v.time)}${/^UJIAN/.test(v.topic)?'<span class="tag">ujian</span>':''}</div>
+<h3>${esc(v.topic.replace(/^UJIAN:\s*/,''))}</h3><p class="hook">“${esc(v.hook)}”</p><p class="why">${esc(v.why)}</p>
+<details><summary>Skrip, teks skrin dan caption</summary><p>${esc(v.script)}</p><b>Teks atas skrin</b><ul>${v.onscreen.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul>
+<div class="cap" id="cap${i}">${esc(v.caption)} ${esc(v.hashtags.join(' '))}</div><button data-i="${i}">Copy caption</button></details></div>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.getElementById('cap'+b.dataset.i).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Tak dapat copy'})});
+}).catch(()=>{document.getElementById('cadangan').style.display='none'});
 
 fetch('data/tiktok.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(e=>{document.getElementById('meta').textContent='Gagal muat data: '+e});
 
