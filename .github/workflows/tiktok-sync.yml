@@ -1,0 +1,32 @@
+name: TikTok sync
+on:
+  schedule:
+    - cron: "17 23 * * *"   # daily, 07:17 Malaysia time
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tiktok-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check connected
+        id: chk
+        run: if [ -f tokens.enc ]; then echo ok=1 >> $GITHUB_OUTPUT; else echo "Not connected yet. Run 'TikTok connect' first."; fi
+      - name: Refresh token and fetch stats
+        if: steps.chk.outputs.ok
+        env:
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -in tokens.enc -out tokens.json -pass env:TIKTOK_CLIENT_SECRET
+          python scripts/tiktok.py sync
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in tokens.json -out tokens.enc -pass env:TIKTOK_CLIENT_SECRET
+          rm tokens.json
+      - name: Save
+        if: steps.chk.outputs.ok
+        run: |
+          git config user.name "jelajah-minda-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tokens.enc data/tiktok.json
+          git diff --cached --quiet || (git commit -m "TikTok stats $(date -u +%F)" && git push)
