@@ -1,156 +1,164 @@
 {
- "updated_at": "2026-12-16",
- "period": "17 – 23 Dis 2026",
+ "updated_at": "2026-12-20",
+ "period": "21 – 27 Dis 2026",
  "basis": [
-  "Caption dengan soalan dapat median 52k views (6 video), tanpa soalan 1.8k (37 video).",
-  "Topik personaliti dan hubungan (urutan adik-beradik, introvert, lelaki/perempuan) bawa hampir semua video 10k+.",
-  "Video tag-kawan ada share rate paling tinggi (4.6–4.7 share setiap 100 views).",
-  "Video malam (6–12 mlm) median 2.9k, petang 2.3k, pagi 1.1k. Sampel kecil, jadi anggap ni panduan je."
+  "4 video teratas minggu ni semua jenis 'label' kumpulan/sifat: Perempuan merajuk (351k), Sifat nonchalant (173k), Anak tunggal (136k), Sifat narcissist (52k).",
+  "Minggu ni slot 5:30–8 mlm median 8.4k views (9 video), slot 12–2:30 tgh cuma 2.1k (6 video).",
+  "Caption soalan: median 59k (6 video) vs 5k tanpa soalan (36 video, sejak 30 Nov). Minggu ni 0 caption soalan, jadi kita uji balik.",
+  "Follower naik 1,962 → 2,685 (+723) dalam 4 hari (16–20 Dis), lebih kurang 0.8 follower setiap 1,000 views baru."
  ],
  "videos": [
   {
-   "day": "Khamis 17 Dis",
-   "time": "9:00 mlm",
-   "topic": "Siri adik-beradik: anak tunggal",
-   "why": "Siri anak sulung (109k), anak no. 2 (67k) dan bongsu (10.6k) semua jalan. Anak tunggal belum dibuat.",
-   "hook": "Anak tunggal ni bukan manja… dia cuma biasa buat semua benda sorang-sorang.",
-   "script": "Anak tunggal selalu orang cop manja. Padahal dari kecil dia dah biasa main sorang, fikir sorang, selesaikan masalah sorang. Sebab tu dia nampak berdikari, tapi dalam hati dia selalu rasa sunyi. Bila dah besar, dia jadi kawan yang paling setia, sebab kawan tu lah 'adik-beradik' dia. Dia tak suka bergaduh, sebab dia tak pernah belajar cara 'berbaik' macam adik-beradik lain. Jadi kalau korang ada kawan anak tunggal, jaga dia baik-baik.",
+   "day": "Isnin 21 Dis",
+   "time": "6:30 ptg",
+   "topic": "Perempuan: bila dia dah berhenti merajuk",
+   "why": "Sambungan terus video 'Perempuan merajuk kebanyakan bersebab' (351k views, share rate 6.7%, tertinggi akaun). Topik perempuan median 62k (3 video).",
+   "hook": "Perempuan yang dah berhenti merajuk… itu yang korang patut risau.",
+   "script": "Masa dia merajuk, dia sebenarnya masih berharap. Dia nak korang perasan, nak korang tanya, nak korang pujuk. Tapi bila dia dah berhenti merajuk, itu tanda lain. Dia dah tak tanya 'korang kat mana'. Dia dah tak kisah korang lambat balas. Dia senyum, dia cakap 'takpe', tapi hati dia dah mula belajar hidup tanpa harapkan korang. Perempuan ni bukan senang nak pergi. Dia pergi sikit-sikit, dalam diam, lepas dah penat sangat menunggu. Jadi kalau dia masih merajuk dengan korang, hargai. Maknanya dia masih sayang.",
    "onscreen": [
-    "Bukan manja, cuma berdikari",
-    "Biasa fikir sorang-sorang",
-    "Kawan = adik-beradik dia",
-    "Tak pandai bergaduh"
+    "Merajuk = dia masih berharap",
+    "Dah tak tanya korang kat mana",
+    "'Takpe' tapi hati dah jauh",
+    "Pergi sikit-sikit, dalam diam",
+    "Masih merajuk? Hargai."
    ],
-   "caption": "Sapa sini anak tunggal? Betul tak semua ni? 👇",
-   "hashtags": [
-    "#jelajahminda",
-    "#muhasabahdiri",
-    "#anaktunggal",
-    "#adikberadik"
-   ]
-  },
-  {
-   "day": "Jumaat 18 Dis",
-   "time": "8:30 mlm",
-   "topic": "Introvert bahagian 2",
-   "why": "“Sapa sini introvert?” ialah video paling tinggi (274k), dan “Bila introvert jatuh cinta” dapat 21.8k.",
-   "hook": "Introvert bila kena ajak keluar last minute…",
-   "script": "Introvert bukan tak suka keluar. Dia cuma perlu masa nak 'charge' tenaga dulu. Kalau korang ajak dia keluar pukul 8 malam, tapi beritahu pukul 7:45, otak dia dah penat sebelum sampai. Dia lagi suka rancang awal, tempat yang tenang, dan geng yang kecil. Dan kalau dia setuju keluar dengan korang, maksudnya korang memang orang istimewa bagi dia.",
-   "onscreen": [
-    "Perlu masa 'charge'",
-    "Last minute = penat",
-    "Suka rancang awal",
-    "Kalau dia keluar dengan korang, korang istimewa"
-   ],
-   "caption": "Introvert, korang pun macam ni ke? Tag kawan introvert korang",
-   "hashtags": [
-    "#jelajahminda",
-    "#muhasabahdiri",
-    "#introvert",
-    "#personaliti"
-   ]
-  },
-  {
-   "day": "Sabtu 19 Dis",
-   "time": "9:00 mlm",
-   "topic": "Tag kawan: jenis kawan dalam geng",
-   "why": "“Sapa lagi ada kawan macam ni?” dapat 56k views dan share rate 4.6%, antara yang paling tinggi.",
-   "hook": "Setiap geng mesti ada kawan yang “aku dah on the way”… padahal baru bangun.",
-   "script": "Dalam setiap geng, mesti ada sorang yang lambat. Dia cakap 'on the way', padahal baru nak mandi. Tapi bila korang susah, dia lah yang paling awal sampai. Kadang-kadang kawan yang paling menyakitkan hati tu lah kawan yang paling ikhlas. Jangan judge kawan dari masa dia sampai, tapi dari masa dia ada bila korang perlukan.",
-   "onscreen": [
-    "“Aku on the way” = baru bangun",
-    "Tapi bila korang susah…",
-    "Dia paling awal sampai"
-   ],
-   "caption": "Tag kawan korang yang selalu “on the way” 😂",
-   "hashtags": [
-    "#jelajahminda",
-    "#muhasabahdiri",
-    "#kawan",
-    "#persahabatan"
-   ]
-  },
-  {
-   "day": "Ahad 20 Dis",
-   "time": "8:30 mlm",
-   "topic": "Perempuan: diam bukan tak kisah",
-   "why": "“Perempuan ni mudah overthinking” dapat 45.6k, dan “Perempuan merajuk bersebab” ada share rate paling tinggi (4.7%).",
-   "hook": "Bila perempuan tiba-tiba diam, jangan terus anggap dia okay.",
-   "script": "Perempuan bila marah, dia akan cakap. Tapi bila dia dah diam, maksudnya dia dah penat nak terangkan. Diam tu bukan sebab tak kisah. Diam tu sebab dia dah banyak kali beritahu, tapi tak ada yang berubah. Jadi kalau dia tiba-tiba senyap, jangan tunggu dia datang. Tanya dia. Dengar betul-betul.",
-   "onscreen": [
-    "Marah = masih cakap",
-    "Diam = dah penat",
-    "Bukan tak kisah",
-    "Tanya. Dengar."
-   ],
-   "caption": "Perempuan, betul tak? Tag orang yang patut tengok ni",
+   "caption": "Perempuan, betul tak? Tag orang yang patut faham benda ni 👇",
    "hashtags": [
     "#jelajahminda",
     "#muhasabahdiri",
     "#perempuan",
-    "#hubungan"
-   ]
-  },
-  {
-   "day": "Isnin 21 Dis",
-   "time": "9:00 mlm",
-   "topic": "Lelaki: cara tunjuk sayang",
-   "why": "“Lelaki tunjuk sayang melalui perbuatan” dapat 12.8k, dan topik lelaki/perempuan konsisten 10k+.",
-   "hook": "Lelaki jarang cakap sayang. Tapi tengok benda kecil ni…",
-   "script": "Lelaki ni jarang cakap 'sayang'. Tapi dia ingat korang tak suka bawang. Dia tanya 'dah sampai?' setiap kali korang balik. Dia simpan bateri phone dia sebab takut korang call. Benda kecil macam ni lah cara dia cakap sayang. Kadang-kadang kita terlalu tunggu ayat, sampai terlepas pandang perbuatan.",
-   "onscreen": [
-    "Ingat apa korang tak suka",
-    "“Dah sampai?”",
-    "Simpan bateri untuk korang",
-    "Sayang dalam perbuatan"
-   ],
-   "caption": "Korang pernah perasan tak benda kecil macam ni?",
-   "hashtags": [
-    "#jelajahminda",
-    "#muhasabahdiri",
-    "#lelaki",
-    "#sayang"
+    "#merajuk"
    ]
   },
   {
    "day": "Selasa 22 Dis",
-   "time": "8:30 mlm",
-   "topic": "UJIAN: Sapa sini ambivert?",
-   "why": "Ujian topik baru dari kejayaan introvert. Guna format soalan yang terbukti jalan.",
-   "hook": "Bukan introvert, bukan ekstrovert… sapa sini ambivert?",
-   "script": "Kadang-kadang korang suka lepak ramai-ramai, kadang-kadang korang nak duduk sorang dalam bilik. Korang boleh borak dengan orang baru, tapi lepas tu korang perlu masa senyap. Itu namanya ambivert. Bukan pelik, bukan berubah-ubah. Korang cuma tahu bila nak bagi tenaga, dan bila nak simpan.",
+   "time": "6:30 ptg",
+   "topic": "Siri adik-beradik: anak sulung perempuan",
+   "why": "Siri adik-beradik median 102k (4 video): sulung 128k, no. 2 76k, tunggal 136k. Sulung perempuan sudut baru yang ramai boleh relate dan tag.",
+   "hook": "Anak sulung perempuan ni… dah jadi 'mak kedua' sejak umur 10 tahun.",
+   "script": "Anak sulung perempuan ni dari kecil dah kena jaga adik, tolong mak kat dapur, jadi contoh untuk semua orang. Bila dia penat, orang cakap 'kau kan kakak'. Bila adik buat salah, dia yang kena marah sebab tak jaga. Dah besar, dia yang paling risau pasal duit rumah, pasal mak ayah, pasal adik-adik. Tapi jarang orang tanya, dia okay ke tak. Dia kuat bukan sebab dia nak, tapi sebab dia tak ada pilihan. Kalau korang anak sulung perempuan, terima kasih sebab bertahan sejauh ni.",
    "onscreen": [
-    "Suka ramai… kadang-kadang",
-    "Perlu masa senyap",
-    "Ambivert",
-    "Bukan pelik"
+    "Jaga adik sejak kecil",
+    "Salah adik, dia kena marah",
+    "Paling risau pasal keluarga",
+    "Jarang orang tanya dia okay",
+    "Terima kasih sebab bertahan"
    ],
-   "caption": "Sapa sini ambivert? Komen “aku” kalau ni korang",
+   "caption": "Sapa sini anak sulung perempuan? Tag kakak korang 🤍",
    "hashtags": [
     "#jelajahminda",
     "#muhasabahdiri",
-    "#ambivert",
-    "#introvert"
+    "#anaksulung",
+    "#anaksulungperempuan"
    ]
   },
   {
    "day": "Rabu 23 Dis",
-   "time": "9:00 mlm",
-   "topic": "UJIAN: Muhasabah hujung tahun",
-   "why": "Ujian topik musim. Hujung tahun ialah masa orang suka refleksi, dan sesuai dengan nama akaun.",
-   "hook": "Sebelum 2026 habis, tanya diri korang 3 soalan ni.",
-   "script": "Satu: apa yang aku belajar tahun ni, yang aku tak tahu tahun lepas? Dua: siapa yang aku patut minta maaf, atau ucap terima kasih? Tiga: apa satu benda yang aku nak lepaskan sebelum masuk tahun baru? Tak perlu jawab dekat sesiapa. Cukup korang jujur dengan diri sendiri.",
+   "time": "6:30 ptg",
+   "topic": "Sifat: people pleaser",
+   "why": "Video 'Sifat …' boleh meletup: nonchalant 173k, narcissist 52k. Tapi avoidant 1.2k dan penyabar 6.2k, jadi kita pilih sifat yang ramai mengaku diri sendiri (lebih senang dikongsi).",
+   "hook": "Susah sangat nak cakap 'tak boleh'? Mungkin korang ni people pleaser.",
+   "script": "People pleaser ni orang yang susah nak cakap 'tak'. Kawan minta tolong, dia setuju walaupun dia sendiri tengah penat. Dia minta maaf walaupun bukan salah dia. Dia rasa bersalah kalau orang lain tak happy. Dalam group, dia yang ikut je semua keputusan. Orang nampak dia baik, tapi dalam hati dia selalu rasa letih, sebab dia hidup untuk jaga hati semua orang kecuali hati sendiri. Ingat, cakap 'tak boleh' bukan bermaksud korang jahat. Itu tanda korang mula sayang diri sendiri.",
    "onscreen": [
-    "Apa aku belajar?",
-    "Siapa aku patut minta maaf?",
-    "Apa aku nak lepaskan?"
+    "Susah cakap 'tak'",
+    "Minta maaf walaupun bukan salah dia",
+    "Rasa bersalah bila orang tak happy",
+    "Jaga hati semua orang… kecuali diri sendiri",
+    "Cakap 'tak' bukan jahat"
    ],
-   "caption": "Soalan mana paling susah nak jawab? 1, 2 atau 3?",
+   "caption": "Sapa sini people pleaser? Komen 'aku' kalau ni korang",
    "hashtags": [
     "#jelajahminda",
     "#muhasabahdiri",
-    "#hujungtahun",
-    "#2026"
+    "#peoplepleaser",
+    "#sifat"
+   ]
+  },
+  {
+   "day": "Khamis 24 Dis",
+   "time": "7:00 ptg",
+   "topic": "Kawan: kawan yang paling diam dalam geng",
+   "why": "'Sapa lagi ada kawan macam ni?' (caption soalan) dapat 65k, share rate 4.5%. 'Cuba tag kawan macam ni' (tanpa soalan, 2:19 ptg, 27 saat) cuma 1k, jadi kali ni guna slot petang dan caption soalan.",
+   "hook": "Setiap geng mesti ada sorang yang paling diam… tapi dia paling banyak tahu.",
+   "script": "Dalam setiap geng, mesti ada sorang yang paling diam. Masa semua orang bising, dia senyum je. Tapi dia lah yang ingat birthday semua orang. Dia yang perasan bila korang tak okay walaupun korang tak cakap. Dia simpan rahsia semua orang, tapi rahsia dia sendiri, tak ada siapa tahu. Dia jarang ajak keluar, tapi kalau korang ajak, dia mesti datang. Kawan macam ni jarang ada. Jangan biar dia rasa dia cuma 'ada' je dalam geng korang.",
+   "onscreen": [
+    "Paling diam dalam geng",
+    "Ingat birthday semua orang",
+    "Perasan bila korang tak okay",
+    "Simpan rahsia semua orang",
+    "Jangan biar dia rasa sorang"
+   ],
+   "caption": "Sapa kawan paling diam dalam geng korang? Tag dia 👇",
+   "hashtags": [
+    "#jelajahminda",
+    "#muhasabahdiri",
+    "#kawan",
+    "#geng"
+   ]
+  },
+  {
+   "day": "Jumaat 25 Dis",
+   "time": "6:30 ptg",
+   "topic": "Overthinking: bila mesej tak berbalas",
+   "why": "'Perempuan ni mudah overthinking tau' dapat 62k dengan share rate 3.6%. Ini sudut baru (chat tak berbalas) yang semua orang pernah lalu.",
+   "hook": "Mesej dah 'seen' 3 jam… dan otak korang dah buat 10 cerita.",
+   "script": "Orang yang kuat overthinking ni, bila mesej dia tak berbalas, otak dia terus kerja lebih masa. 'Aku salah cakap ke?' 'Dia marah ke?' 'Dia dah bosan dengan aku ke?' Dia baca balik chat dari atas sampai bawah. Dia taip panjang, lepas tu padam. Padahal kadang-kadang orang tu cuma tertidur, atau sibuk kerja. Overthinking ni bukan sebab korang lemah. Selalunya sebab korang pernah ditinggalkan tanpa penjelasan. Jadi kalau korang ada orang macam ni dalam hidup, balas je mesej dia. Benda kecil, tapi besar untuk dia.",
+   "onscreen": [
+    "Seen 3 jam = 10 cerita",
+    "'Aku salah cakap ke?'",
+    "Baca balik chat dari atas",
+    "Taip panjang… padam",
+    "Balas je, benda kecil tapi besar"
+   ],
+   "caption": "Korang jenis yang baca balik chat ke? Tag orang yang selalu lambat balas 😅",
+   "hashtags": [
+    "#jelajahminda",
+    "#muhasabahdiri",
+    "#overthinking",
+    "#hubungan"
+   ]
+  },
+  {
+   "day": "Sabtu 26 Dis",
+   "time": "6:30 ptg",
+   "topic": "UJIAN: format pendek (<30 saat) + soalan 'Sapa sini…?'",
+   "why": "Video <40 saat median 7.5k (4 video) dan 'Anak tunggal' (35 saat) dapat 136k. 'Sapa sini introvert?' dapat 319k. Sampel kecil, jadi kita uji gabungan pendek + soalan 'Sapa sini'.",
+   "hook": "Sapa sini jenis 'aku okay je'… padahal tak?",
+   "script": "Orang yang selalu cakap 'aku okay je' ni, dia bukan tak ada masalah. Dia cuma tak nak susahkan orang. Dia ketawa paling kuat, tapi paling lambat tidur. Dia dengar masalah semua orang, tapi bila tiba giliran dia, dia tukar topik. Kalau korang kenal orang macam ni, tanya dia sekali lagi. Kali ni, betul-betul.",
+   "onscreen": [
+    "'Aku okay je'",
+    "Tak nak susahkan orang",
+    "Ketawa paling kuat, tidur paling lambat",
+    "Tanya dia sekali lagi"
+   ],
+   "caption": "Sapa sini jenis 'aku okay je'? Komen 🙋 kalau ni korang",
+   "hashtags": [
+    "#jelajahminda",
+    "#muhasabahdiri",
+    "#okayje",
+    "#pendam"
+   ]
+  },
+  {
+   "day": "Ahad 27 Dis",
+   "time": "7:00 ptg",
+   "topic": "UJIAN: muhasabah agama dalam format 'label' baru",
+   "why": "Video agama gaya ayat panjang median cuma 1.4k (8 video, kebanyakan akhir Nov). Kita uji sama ada tema doa/sabar boleh jalan bila guna hook gaya 'label' yang sekarang berjaya. Ahad median 26k (5 video).",
+   "hook": "Orang yang doa dia lambat dimakbulkan… sebenarnya sedang dijaga.",
+   "script": "Pernah tak korang doa benda yang sama bertahun-tahun, tapi tak dapat-dapat? Kadang-kadang kita rasa Allah tak dengar. Padahal mungkin Allah tengah jaga kita daripada benda yang kita sangka baik. Mungkin Allah nak kita lebih kuat dulu sebelum dapat. Atau mungkin Allah suka dengar suara kita merayu pada Dia. Orang yang doa dia lambat dimakbulkan ni bukan orang yang dilupakan. Dia orang yang sedang dididik. Jadi jangan berhenti berdoa, walaupun hati dah penat.",
+   "onscreen": [
+    "Doa bertahun-tahun, tak dapat?",
+    "Mungkin Allah sedang menjaga",
+    "Mungkin Allah nak korang kuat dulu",
+    "Bukan dilupakan, sedang dididik",
+    "Jangan berhenti berdoa"
+   ],
+   "caption": "Ada doa yang korang tengah tunggu? Aminkan untuk semua yang tengah menunggu 🤲",
+   "hashtags": [
+    "#jelajahminda",
+    "#muhasabahdiri",
+    "#doa",
+    "#sabar"
    ]
   }
  ]
