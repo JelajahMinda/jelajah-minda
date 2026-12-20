@@ -29,6 +29,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .grid line{stroke:var(--grid)}
 .dot{fill:var(--series-1);stroke:var(--surface-1);stroke-width:2;cursor:pointer}
 .dot:hover,.dot.on{stroke:var(--text-primary)}
+.bar{fill:var(--series-1);cursor:pointer}.bar:hover{fill:#5aa3f2}
+.vlab{fill:var(--text-primary);font-size:12px;font-weight:600}
 #tip{position:fixed;pointer-events:none;background:#000;border:1px solid #444;border-radius:10px;padding:10px 12px;font-size:13px;max-width:280px;opacity:0;transition:opacity .1s;z-index:9}
 #tip b{display:block;margin-bottom:4px}
 #tip .m{color:var(--text-secondary)}
@@ -90,6 +92,12 @@ td a:hover{text-decoration:underline}
 <div id="scatter"></div>
 </section>
 
+<section class="card">
+<h2>Followers setiap minggu</h2>
+<p class="desc" id="folDesc">Berapa followers naik setiap minggu (Isnin hingga Ahad). Sentuh bar untuk butiran.</p>
+<div id="folChart"></div>
+</section>
+
 <div class="two" style="margin-top:16px">
 <section class="card">
 <h2>Kalendar posting</h2>
@@ -99,7 +107,7 @@ td a:hover{text-decoration:underline}
 </section>
 <section class="card">
 <h2>Minggu ke minggu</h2>
-<p class="desc">Isnin hingga Ahad, terbaru di atas. Views dikira pada video yang dipost minggu tu.</p>
+<p class="desc">Isnin hingga Ahad, terbaru di atas. Views dikira pada video yang dipost minggu tu. Followers ialah jumlah pada hujung minggu, dan berapa ia naik dalam minggu tu.</p>
 <div class="scroll"><table id="weeks"></table></div>
 </section>
 </div>
@@ -144,9 +152,9 @@ fetch('data/suggestions.json',{cache:'no-store'}).then(r=>r.json()).then(S=>{
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.getElementById('cap'+b.dataset.i).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied ✓'},()=>{b.textContent='Tak dapat copy'})});
 }).catch(()=>{document.getElementById('cadangan').style.display='none'});
 
-fetch('data/tiktok.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(e=>{document.getElementById('meta').textContent='Gagal muat data: '+e});
+Promise.all([fetch('data/tiktok.json',{cache:'no-store'}).then(r=>r.json()),fetch('data/history.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([D,H])=>render(D,H)).catch(e=>{document.getElementById('meta').textContent='Gagal muat data: '+e});
 
-function render(D){
+function render(D,H){
   const u=D.user,V=D.videos.map(v=>({...v,date:new Date(v.create_time*1000),views:v.view_count||0,likes:v.like_count||0,comments:v.comment_count||0,shares:v.share_count||0}));
   V.sort((a,b)=>a.date-b.date);
   document.getElementById('av').src=u.avatar_url||'icon.png';
@@ -169,7 +177,7 @@ function render(D){
   ];
   document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile"><div class="l">${t[0]}</div><div class="v">${t[1]}</div><div class="n">${esc(t[2])}</div></div>`).join('');
 
-  scatter(V);calendar(V);weeks(V);insights(V,views);table(V);
+  const FW=followerWeeks(H||[]);scatter(V);followerChart(FW,H||[],V);calendar(V);weeks(V,FW);insights(V,views);table(V);
 }
 
 function scatter(V){
@@ -217,11 +225,51 @@ function calendar(V){
   el.querySelectorAll('.c').forEach(c=>{c.addEventListener('pointerenter',e=>showTip(e,c.dataset.t));c.addEventListener('pointermove',e=>showTip(e,c.dataset.t));c.addEventListener('pointerleave',hideTip)});
 }
 
-function weeks(V){
-  const W={};V.forEach(v=>{const d=new Date(v.date);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));(W[+d]=W[+d]||[]).push(v)});
-  const rows=Object.keys(W).map(Number).sort((a,b)=>b-a).slice(0,8).map(k=>{const L=W[k],s=new Date(k),e=new Date(k+6*864e5);
-    return `<tr><td>${dstr(s)} – ${dstr(e)}</td><td>${L.length}</td><td>${fmt(L.reduce((a,v)=>a+v.views,0))}</td><td>${fmt(Math.round(median(L.map(v=>v.views))))}</td></tr>`});
-  document.getElementById('weeks').innerHTML='<tr><th>Minggu</th><th>Video</th><th>Views</th><th>Median</th></tr>'+rows.join('');
+const ymd=t=>{const[a,b,c]=t.split('-').map(Number);return new Date(a,b-1,c)};
+const monday=d=>{const m=new Date(d);m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return +m};
+function followerWeeks(H){
+  const W={};H.forEach(h=>{const d=ymd(h.date);(W[monday(d)]=W[monday(d)]||[]).push({...h,d})});
+  const keys=Object.keys(W).map(Number).sort((a,b)=>a-b);
+  return keys.map((k,i)=>{const L=W[k].sort((a,b)=>a.d-b.d),end=L[L.length-1];
+    const prev=i&&keys[i-1]===k-7*864e5?W[keys[i-1]][W[keys[i-1]].length-1]:null;
+    const base=prev||L[0];const gain=end.followers-base.followers;
+    const partial=!prev||end.d<new Date(k+6*864e5);
+    return {k,end:end.followers,gain,from:base.d,to:end.d,days:Math.round((end.d-base.d)/864e5),partial}});
+}
+function followerChart(FW0,H,V){
+  const el=document.getElementById('folChart');
+  const by={};FW0.forEach(f=>by[f.k]=f);const ks=[...V.map(v=>monday(v.date)),...FW0.map(f=>f.k)];
+  const FW=[];if(ks.length)for(let k=Math.min(...ks);k<=Math.max(...ks);k+=7*864e5){const kk=monday(new Date(k+12*36e5));FW.push(by[kk]||{k:kk,none:1,gain:0})}
+  if(!FW0.length){el.innerHTML='<p class="desc">Belum ada data followers.</p>';return}
+  const last=H[H.length-1];
+  document.getElementById('folDesc').textContent=`Berapa followers naik setiap minggu (Isnin hingga Ahad). Sekarang ${full(last.followers)} followers. Rekod followers bermula ${dstr(ymd(H[0].date))}, sebab TikTok tak bagi sejarah sebelum tu.`;
+  const W=1000,Hh=300,m={l:48,r:16,t:24,b:30};
+  const mx=Math.max(...FW0.map(f=>f.gain),10);
+  const p=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/p)*p;
+  const Y=v=>Hh-m.b-v/top*(Hh-m.t-m.b);
+  const n=Math.max(FW.length,4),bw=(W-m.l-m.r)/n,w=Math.min(bw*0.6,90);
+  let g='<g class="grid axis">';
+  for(let i=0;i<=4;i++){const v=top*i/4;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${fmt(Math.round(v))}</text>`}
+  g+='</g>';
+  FW.forEach((f,i)=>{const x=m.l+bw*i+(bw-w)/2,y=Y(Math.max(f.gain,0)),h=Hh-m.b-y,r=Math.min(4,h/2);
+    if(f.none){g+=`<text x="${x+w/2}" y="${Hh-m.b-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="12">tiada rekod</text><text class="axis" x="${x+w/2}" y="${Hh-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="11">${dstr(new Date(f.k))}</text>`;return}
+    g+=`<path class="bar" data-i="${i}" d="M${x},${Hh-m.b}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${Hh-m.b}Z"/>`;
+    g+=`<text class="vlab" x="${x+w/2}" y="${y-6}" text-anchor="middle">+${full(f.gain)}${f.partial?'*':''}</text>`;
+    const s=new Date(f.k);g+=`<text class="axis" x="${x+w/2}" y="${Hh-8}" text-anchor="middle" fill="var(--text-secondary)" font-size="11">${dstr(s)}</text>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Followers naik setiap minggu">${g}</svg>`+
+    (FW0.some(f=>f.partial)?`<p class="desc" style="margin-top:8px">* Minggu tak penuh: dikira dari hari pertama ada rekod hingga hari terakhir.</p>`:'');
+  el.querySelectorAll('.bar').forEach(b=>{const f=FW[b.dataset.i];
+    const h=`<b>Minggu ${dstr(new Date(f.k))} – ${dstr(new Date(f.k+6*864e5))}</b>+${full(f.gain)} followers<br><span class="m">${dstr(f.from)} → ${dstr(f.to)} (${f.days} hari) · jumlah ${full(f.end)}</span>`;
+    b.addEventListener('pointerenter',e=>showTip(e,h));b.addEventListener('pointermove',e=>showTip(e,h));b.addEventListener('pointerleave',hideTip)});
+}
+
+function weeks(V,FW){
+  const F={};(FW||[]).forEach(f=>F[f.k]=f);
+  const W={};V.forEach(v=>{(W[monday(v.date)]=W[monday(v.date)]||[]).push(v)});
+  Object.keys(F).forEach(k=>{W[k]=W[k]||[]});
+  const rows=Object.keys(W).map(Number).sort((a,b)=>b-a).slice(0,8).map(k=>{const L=W[k],s=new Date(k),e=new Date(k+6*864e5),f=F[k];
+    return `<tr><td>${dstr(s)} – ${dstr(e)}</td><td>${L.length}</td><td>${fmt(L.reduce((a,v)=>a+v.views,0))}</td><td>${L.length?fmt(Math.round(median(L.map(v=>v.views)))):'-'}</td><td>${f?full(f.end):'-'}</td><td>${f?'+'+full(f.gain)+(f.partial?'*':''):'-'}</td></tr>`});
+  document.getElementById('weeks').innerHTML='<tr><th>Minggu</th><th>Video</th><th>Views</th><th>Median</th><th>Followers</th><th>Naik</th></tr>'+rows.join('');
 }
 
 function insights(V,views){
