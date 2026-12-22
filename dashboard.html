@@ -242,7 +242,7 @@ function followerChart(FW0,H,V){
   const FW=[];if(ks.length)for(let k=Math.min(...ks);k<=Math.max(...ks);k+=7*864e5){const kk=monday(new Date(k+12*36e5));FW.push(by[kk]||{k:kk,none:1,gain:0})}
   if(!FW0.length){el.innerHTML='<p class="desc">Belum ada data followers.</p>';return}
   const last=H[H.length-1];
-  document.getElementById('folDesc').textContent=`Berapa followers naik setiap minggu (Isnin hingga Ahad). Sekarang ${full(last.followers)} followers. Rekod followers bermula ${dstr(ymd(H[0].date))}, sebab TikTok tak bagi sejarah sebelum tu.`;
+  document.getElementById('folDesc').textContent=`Berapa followers naik setiap minggu (Isnin hingga Ahad). Sekarang ${full(last.followers)} followers. ${H[0].source==='export'?'Sebelum '+dstr(ymd((H.find(h=>h.source!=='export')||last).date))+' dikira dari data download TikTok, jadi orang yang dah unfollow tak masuk dan angka awal mungkin rendah sikit.':'Rekod followers bermula '+dstr(ymd(H[0].date))+', sebab TikTok tak bagi sejarah sebelum tu.'}`;
   const W=1000,Hh=300,m={l:48,r:16,t:24,b:30};
   const mx=Math.max(...FW0.map(f=>f.gain),10);
   const p=Math.pow(10,Math.floor(Math.log10(mx))),top=Math.ceil(mx/p)*p;
